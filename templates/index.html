@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Hello, {{ username }}!</h2>
+    <form method="POST" class="mb-4">
+        <div class="mb-2">
+            <input type="text" name="Title" class="form-control" placeholder="Title">
+        </div>
+        <div class="mb-2">
+            <textarea name="Content" class="form-control" placeholder="Write your note..."></textarea>
+        </div>
+        <button class="btn btn-success">Add Note</button>
+    </form>
+
+    <h4>Your Notes</h4>
+    {% for note in allnote %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5 class="card-title">{{ note.title }}</h5>
+            <a href="{{ url_for('view_note', sno=note.sno) }}" class="btn btn-primary btn-sm">View</a>
+            <a href="{{ url_for('edit_note', sno=note.sno) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form action="{{ url_for('delete_note', sno=note.sno) }}" method="POST" class="d-inline">
+                <button class="btn btn-danger btn-sm">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Note</h2>
+    <form method="POST">
+        <input name="title" value="{{ note.title }}" class="form-control mb-2">
+        <textarea name="content" class="form-control mb-2">{{ note.content }}</textarea>
+        <button class="btn btn-success">Save</button>
+    </form>
+</div>
+{% endblock %}
